@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пошук студентів</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            padding: 8px;
+            width: 200px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            background-color: #898989;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #7a7a7a;
+        }
+
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #808080;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Список студентів</h1>
+
+    <input type="text" id="searchInput" placeholder="Введіть текст або число...">
+    <button onclick="search()">Пошук</button>
+
+    <table id="studentsTable">
+        <thead>
+            <tr>
+                <th>Ім'я</th>
+                <th>Прізвище</th>
+                <th>Рік народження</th>
+                <th>Бали</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Олег</td><td>Коваль</td><td>2001</td><td>85</td></tr>
+            <tr><td>Ірина</td><td>Шевченко</td><td>2002</td><td>92</td></tr>
+            <tr><td>Марія</td><td>Ткаченко</td><td>2000</td><td>76</td></tr>
+            <tr><td>Андрій</td><td>Петренко</td><td>2003</td><td>88</td></tr>
+            <tr><td>Сергій</td><td>Мельник</td><td>2001</td><td>95</td></tr>
+        </tbody>
+    </table>
+
+    <script>
+        function search() {
+            const input = document.getElementById("searchInput").value.toLowerCase().trim();
+            const table = document.getElementById("studentsTable");
+            const rows = table.getElementsByTagName("tr");
+
+            const isNumber = !isNaN(input) && input !== "";
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName("td");
+                let show = false;
+
+                if (isNumber) {
+                    if (cells[3].textContent.includes(input)) {
+                        show = true;
+                    }
+                } else {
+                    for (let j = 0; j < 3; j++) {
+                        if (cells[j].textContent.toLowerCase().includes(input)) {
+                            show = true;
+                            break;
+                        }
+                    }
+                }
+
+                rows[i].style.display = show ? "" : "none";
+            }
+        }
+    </script>
+</body>
+</html>
